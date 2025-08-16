@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería QR Lista para Imprimir</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      margin: 0;
+    }
+    h1 {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    #qrCanvas {
+      width: 500px;
+      height: 500px;
+      border: 5px solid #000;
+      border-radius: 20px;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .whatsapp img {
+      width: 60px;
+      height: 60px;
+    }
+    .whatsapp a {
+      text-decoration: none;
+      color: #25D366;
+      font-weight: bold;
+      font-size: 28px;
+    }
+    .thumbnails {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 10px;
+      max-width: 1000px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+    .thumbnails img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .footer {
+      font-size: 18px;
+      color: #555;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>¡Escanea y descubre nuestra galería!</h1>
+  <p>Ver todas las imágenes y productos directamente en tu celular</p>
+
+  <canvas id="qrCanvas"></canvas>
+
+  <div class="whatsapp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    <a href="https://wa.me/5215610449191" target="_blank">5610449191</a>
+  </div>
+
+  <div class="thumbnails">
+    <img src="https://i.postimg.cc/Vrvh0CmX/2025072723400774.png" alt="Imagen 1">
+    <img src="https://i.postimg.cc/ZCtf4gB8/IMG-20241115-191044.jpg" alt="Imagen 2">
+    <img src="https://i.postimg.cc/zyq0Rgk3/IMG-20241115-191054.jpg" alt="Imagen 3">
+    <img src="https://i.postimg.cc/HVw6x2Xf/IMG-20241202-084935.jpg" alt="Imagen 4">
+    <img src="https://i.postimg.cc/Z0y7kZRY/IMG-20241202-084953.jpg" alt="Imagen 5">
+    <img src="https://i.postimg.cc/30pn2j60/IMG-20241202-085018.jpg" alt="Imagen 6">
+    <img src="https://i.postimg.cc/sQMngC4c/IMG-20241202-085054.jpg" alt="Imagen 7">
+    <img src="https://i.postimg.cc/bD4mGV6j/IMG-20241202-085224.jpg" alt="Imagen 8">
+    <img src="https://i.postimg.cc/TyY7BDyB/IMG-20241202-085539.jpg" alt="Imagen 9">
+    <img src="https://i.postimg.cc/NyJJtjmF/IMG-20241202-085556.jpg" alt="Imagen 10">
+    <img src="https://i.postimg.cc/PPYRDhsV/IMG-20241202-085616-BURST1.jpg" alt="Imagen 11">
+    <img src="https://i.postimg.cc/RWmbQ8vS/IMG-20241204-113643.jpg" alt="Imagen 12">
+    <img src="https://i.postimg.cc/py972z0H/IMG-20250525-231214.jpg" alt="Imagen 13">
+    <img src="https://i.postimg.cc/Btdztby1/IMG-20250525-231226.jpg" alt="Imagen 14">
+    <img src="https://i.postimg.cc/vx6S3w1B/IMG-20250525-231252.jpg" alt="Imagen 15">
+  </div>
+
+  <div class="footer">
+    Escanea el QR con tu celular para abrir todas las imágenes y contactar por WhatsApp.
+  </div>
+
+  <script>
+    const canvas = document.getElementById('qrCanvas');
+    const galeriaURL = "https://tusanm123.github.io/galeria/";
+
+    QRCode.toCanvas(canvas, galeriaURL, { width: 500 }, function (error) {
+      if (error) console.error(error);
+      else console.log('QR generado correctamente');
+    });
+  </script>
+</body>
+      </html>
+      
